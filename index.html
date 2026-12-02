@@ -7,119 +7,157 @@
 <meta name="google-site-verification" content="sNo5TOeng4f5GNpMIVrbrVjzvAt9xvKj6COlbolibCg" />  
 <meta name="description" content="J & M Renovations, LLC provides kitchen remodeling, bathroom renovations, decks, roofing, and home improvements across the Greater Atlanta area. Free estimates available.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
 
+<style>
+:root {
+  --navy: #020617;
+  --blue: #2563eb;
+  --gold: #caa75c;
+  --ink: #0f172a;
+  --muted: #475569;
+  --paper: #f8fafc;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
 .hero {
-  background-image: url("images/luxury-home.jpg");
+  background-image: linear-gradient(rgba(2,6,23,.35), rgba(2,6,23,.35)), url("images/luxury-home.jpg");
   background-size: cover;
   background-position: center;
-  height: 80vh;
+  min-height: 70vh;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  padding: 60px 20px;
 }
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.15); /* dark overlay */
-}
-
 .hero-content {
   position: relative;
   text-align: center;
   color: #fff;
-  max-width: 800px;
-  padding: 20px;
+  max-width: 850px;
+  padding: 28px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.45);
 }
-
-.hero h1 {
-  font-size: 3rem;
-  margin-bottom: 15px;
-}
-
-.hero p {
-  font-size: 1.2rem;
-  margin-bottom: 25px;
-}
-
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.15; margin: 0 0 12px; }
+.hero h2 { font-size: clamp(1.3rem, 3vw, 2rem); margin: 0 0 12px; }
+.hero p { font-size: 1.15rem; margin: 0 0 25px; }
 .hero-btn {
-  background: #caa75c;
-  color: #000;
-  padding: 15px 30px;
+  display: inline-block;
+  background: var(--gold);
+  color: #111827;
+  padding: 14px 25px;
   text-decoration: none;
-  font-weight: bold;
-  border-radius: 5px;
+  font-weight: 800;
+  border-radius: 6px;
+  text-shadow: none;
 }
+.hero-btn:hover { background: #b8964f; }
+nav {
+  background: var(--navy);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+nav a { color: white; text-decoration: none; font-weight: 600; padding: 5px 0; }
+nav a:hover, nav a:focus { color: var(--gold); }
+section { max-width: 1400px; margin: auto; padding: 56px 22px; scroll-margin-top: 20px; }
+section h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin: 0 0 24px; }
+#about p { max-width: 1000px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.06);
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,.1); transition: .25s ease; }
+.tab-buttons { text-align: center; margin-bottom: 24px; }
+.tabbtn {
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 8px;
+  background: #e5e7eb;
+  color: #111827;
+  margin: 6px;
+  cursor: pointer;
+}
+.tabbtn:hover, .tabbtn[aria-pressed="true"] { background: var(--navy); color: white; }
+.gallery {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.12);
+  background: #f1f5f9;
+  padding: 6px;
+}
+.gallery img:hover { transform: scale(1.02); transition: .2s ease; }
+form input, form textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+form input:focus, form textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.btn {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 13px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover { background: #1d4ed8; }
+#map iframe { display: block; border-radius: 12px; }
+footer { background: var(--navy); color: white; text-align: center; padding: 28px 18px; }
 
-.hero-btn:hover {
-  background: #b8964f;
+.review-intro { max-width: 760px; color: var(--muted); }
+.review-form { max-width: 600px; margin: 24px auto 0; padding: 20px; }
+.review-form label { display: block; font-weight: 700; margin-top: 8px; }
+.review-form input, .review-form textarea { padding: 9px; margin: 7px 0; }
+.review-form select {
+  display: block; width: 100%; padding: 9px; margin: 7px 0 9px;
+  border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; background: white;
 }
-body{margin:0;font-family:'Inter',sans-serif;background:#f8fafc;color:#0f172a;}
-header {
-  background: #ffffff;
-  color: #0f172a;
-  padding: 30px 20px;
-  text-align: center;
-  border-bottom: 4px solid #2563eb !important;
-  margin-bottom: 20px;
-}
-  
-header h1 {
-  font-size: 2.4rem;
-  margin-bottom: 8px;
-}
-  
-header p {
-  font-size: 1.1rem;
-  max-width: 700px;
-  margin: auto;
-}
-  
+.review-form .privacy-note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+
 @media (max-width: 600px) {
-  header h1 {
-    font-size: 1.8rem;
-  }
-  header p {
-    font-size: 1rem;
-    padding: 0 10px;
-  }
+  .hero { min-height: 62vh; }
+  .hero-content { padding: 12px; }
+  nav { gap: 5px 14px; }
+  section { padding: 42px 16px; }
+  .tabbtn { padding: 11px 15px; font-size: .95rem; }
 }
-header h1{font-size:3em;margin-bottom:10px;}
-nav{background:#020617;padding:14px;text-align:center;}
-nav a{color:white;margin:0 16px;text-decoration:none;font-weight:600;}
-section{max-width:1400px;margin:auto;padding:60px 20px;}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;}
-.card{background:#e5e7eb;padding:28px;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.06);}
-.card:hover{transform: translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.12);transition: all 0.3s ease;}
-.tabbtn{padding:16px 32px;font-size:18px;font-weight:600;border:none;border-radius:8px;background:#e5e7eb;color:black;margin:8px 8px;cursor:pointer;transition:all 0.3s ease;}
-.tabbtn:hover{background:#e5e7eb;transform:translateY(-2px);}
-footer{background:#020617;color:white;text-align:center;padding:30px;}
-.gallery{
-  display:none;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap:25px;
-  margin-top:30px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
-
-.gallery img{
-  width:100%;
-  height:auto;             
-  object-fit:contain;      
-  border-radius:12px;
-  box-shadow:0 8px 18px rgba(0,0,0,0.15);
-  background:#f1f5f9;      
-  padding:6px;
-}
-
-.gallery img:hover{
-  transform:scale(1.03);
-  box-shadow:0 12px 24px rgba(0,0,0,0.2);
-}
-
 </style>
+
 </head>
 <body>
 <section class="hero">
@@ -138,6 +176,7 @@ footer{background:#020617;color:white;text-align:center;padding:30px;}
 <a href="#contact">Contact</a>
 <a href="#gallery">Gallery</a>
 <a href="#testimonials">Testimonials</a>
+<a href="#leave-review">Leave Us a Review</a>
 </nav>
 
 <section id="about">
@@ -167,66 +206,66 @@ footer{background:#020617;color:white;text-align:center;padding:30px;}
   
 <section id="gallery">
 <h2>Project Gallery</h2> 
-<div style="text-align:center; margin-bottom:25px;"> 
-<button class="tabbtn" onclick="openGallery('kitchen')">Kitchens</button> 
-<button class="tabbtn" onclick="openGallery('bathroom')">Bathrooms</button> 
-<button class="tabbtn" onclick="openGallery('deck')">Decks</button> 
-<button class="tabbtn" onclick="openGallery('fix-flip')">Fix & Flip</button>
-<button class="tabbtn" onclick="openGallery('roofs')">Roofs</button> 
+<div class="tab-buttons" aria-label="Project gallery categories"> 
+<button type="button" class="tabbtn" aria-pressed="false" onclick="openGallery('kitchen')">Kitchens</button> 
+<button type="button" class="tabbtn" aria-pressed="false" onclick="openGallery('bathroom')">Bathrooms</button> 
+<button type="button" class="tabbtn" aria-pressed="false" onclick="openGallery('deck')">Decks</button> 
+<button type="button" class="tabbtn" aria-pressed="false" onclick="openGallery('fix-flip')">Fix & Flip</button>
+<button type="button" class="tabbtn" aria-pressed="false" onclick="openGallery('roofs')">Roofs</button> 
 </div>
 
 <div id="kitchen" class="gallery">
-  <img src="images/kitchen-glendale1.jpg">
-  <img src="images/kitchen-glendale2.jpg">
-  <img src="images/kitchen-glendale4.jpg">
-  <img src="images/kitchen-glendale5.jpg">
-  <img src="images/MACEDONIA-KITCHEN1.jpg">
-  <img src="images/MACEDONIA-KITCHEN2.jpg">
-  <img src="images/MACEDONIA-KITCHEN3.jpg">
-  <img src="images/MACEDONIA-KITCHEN4.jpg">
+  <img src="images/kitchen-glendale1.jpg" alt="Kitchen Glendale">
+  <img src="images/kitchen-glendale2.jpg" alt="Kitchen Glendale">
+  <img src="images/kitchen-glendale4.jpg" alt="Kitchen Glendale">
+  <img src="images/kitchen-glendale5.jpg" alt="Kitchen Glendale">
+  <img src="images/MACEDONIA-KITCHEN1.jpg" alt="Macedonia Kitchen">
+  <img src="images/MACEDONIA-KITCHEN2.jpg" alt="Macedonia Kitchen">
+  <img src="images/MACEDONIA-KITCHEN3.jpg" alt="Macedonia Kitchen">
+  <img src="images/MACEDONIA-KITCHEN4.jpg" alt="Macedonia Kitchen">
 </div>
 
 <div id="bathroom" class="gallery">
-  <img src="images/bathroom-glendale5.jpg">
-  <img src="images/bathroom-glendale1.jpg">
-  <img src="images/bathroom-glendale2.jpg">
-  <img src="images/bathroom-glendale7.jpg">
-  <img src="images/bathroom-glendale6.jpg">
-  <img src="images/bathroom-glendale3.jpg">
-  <img src="images/bathroom-glendale8.jpg">
+  <img src="images/bathroom-glendale5.jpg" alt="Bathroom Glendale">
+  <img src="images/bathroom-glendale1.jpg" alt="Bathroom Glendale">
+  <img src="images/bathroom-glendale2.jpg" alt="Bathroom Glendale">
+  <img src="images/bathroom-glendale7.jpg" alt="Bathroom Glendale">
+  <img src="images/bathroom-glendale6.jpg" alt="Bathroom Glendale">
+  <img src="images/bathroom-glendale3.jpg" alt="Bathroom Glendale">
+  <img src="images/bathroom-glendale8.jpg" alt="Bathroom Glendale">
 </div>
 
 <div id="deck" class="gallery">
-  <img src="images/acworth-deck1.jpeg">
-  <img src="images/acworth-deck3.jpeg">
-  <img src="images/acworth-deck5.jpeg">
-  <img src="images/acworth-deck6.jpeg">
-  <img src="images/kennesaw-deck2.jpeg">
-  <img src="images/kennesaw-deck3.jpeg">
-  <img src="images/kennesaw-deck4.jpeg">
-  <img src="images/kennesaw-deck1.JPG">
+  <img src="images/acworth-deck1.jpeg" alt="Acworth Deck">
+  <img src="images/acworth-deck3.jpeg" alt="Acworth Deck">
+  <img src="images/acworth-deck5.jpeg" alt="Acworth Deck">
+  <img src="images/acworth-deck6.jpeg" alt="Acworth Deck">
+  <img src="images/kennesaw-deck2.jpeg" alt="Kennesaw Deck">
+  <img src="images/kennesaw-deck3.jpeg" alt="Kennesaw Deck">
+  <img src="images/kennesaw-deck4.jpeg" alt="Kennesaw Deck">
+  <img src="images/kennesaw-deck1.JPG" alt="Kennesaw Deck">
 </div>
 
 <div id="fix-flip" class="gallery">
-  <img src="images/FIXNFLIP1.JPG">
-  <img src="images/FIXNFLIP5.JPG">
-  <img src="images/FIXNFLIP6.JPG">
-  <img src="images/FIXNFLIP2.JPG">
-  <img src="images/FIXNFLIP3.JPG">
-  <img src="images/FIXNFLIP4.JPG">
-  <img src="images/FIXNFLIP8.JPG">
-  <img src="images/FIXNFLIP7.JPG">
+  <img src="images/FIXNFLIP1.JPG" alt="Fixnflip">
+  <img src="images/FIXNFLIP5.JPG" alt="Fixnflip">
+  <img src="images/FIXNFLIP6.JPG" alt="Fixnflip">
+  <img src="images/FIXNFLIP2.JPG" alt="Fixnflip">
+  <img src="images/FIXNFLIP3.JPG" alt="Fixnflip">
+  <img src="images/FIXNFLIP4.JPG" alt="Fixnflip">
+  <img src="images/FIXNFLIP8.JPG" alt="Fixnflip">
+  <img src="images/FIXNFLIP7.JPG" alt="Fixnflip">
 </div>
 
 <div id="roofs" class="gallery">
-  <img src="images/ROOF1.jpeg">
-  <img src="images/ROOF2.jpeg">
-  <img src="images/ROOF3.jpeg">
-  <img src="images/ROOF4.jpeg">
-  <img src="images/ROOF5.jpeg">
-  <img src="images/ROOF6.jpeg">
-  <img src="images/ROOF7.jpeg">
-  <img src="images/ROOF8.jpeg">
+  <img src="images/ROOF1.jpeg" alt="Roof">
+  <img src="images/ROOF2.jpeg" alt="Roof">
+  <img src="images/ROOF3.jpeg" alt="Roof">
+  <img src="images/ROOF4.jpeg" alt="Roof">
+  <img src="images/ROOF5.jpeg" alt="Roof">
+  <img src="images/ROOF6.jpeg" alt="Roof">
+  <img src="images/ROOF7.jpeg" alt="Roof">
+  <img src="images/ROOF8.jpeg" alt="Roof">
 </div>
   
 </section>
@@ -275,6 +314,46 @@ footer{background:#020617;color:white;text-align:center;padding:30px;}
 </div>
 </section>
 
+
+<section id="leave-review">
+  <h2>Leave Us a Review</h2>
+  <p class="review-intro">
+    Thank you for choosing J &amp; M Renovations, LLC. We value your feedback.
+    Share your experience with us below.
+  </p>
+
+  <form name="customer-review" method="POST" data-netlify="true"
+        netlify-honeypot="bot-field" class="card review-form">
+    <input type="hidden" name="form-name" value="customer-review">
+    <p hidden>
+      <label>Do not fill this out: <input name="bot-field"></label>
+    </p>
+
+    <label for="review-name">Your name</label>
+    <input id="review-name" type="text" name="name" placeholder="Your name" required>
+
+    <label for="review-email">Email address (optional)</label>
+    <input id="review-email" type="email" name="email" placeholder="Your email address">
+
+    <label for="review-rating">Your rating</label>
+    <select id="review-rating" name="rating" required>
+      <option value="">Select a rating</option>
+      <option value="5 stars">★★★★★ - Excellent</option>
+      <option value="4 stars">★★★★ - Very good</option>
+      <option value="3 stars">★★★ - Good</option>
+      <option value="2 stars">★★ - Fair</option>
+      <option value="1 star">★ - Needs improvement</option>
+    </select>
+
+    <label for="review-message">Your review</label>
+    <textarea id="review-message" name="review" rows="3"
+      placeholder="Tell us about your experience with J &amp; M Renovations..."
+      required></textarea>
+
+    <button type="submit" class="btn">Submit Review</button>
+  </form>
+</section>
+
 <section id="contact">
 <h2>Request Your Free Estimate</h2>
 
@@ -310,17 +389,30 @@ footer{background:#020617;color:white;text-align:center;padding:30px;}
 </footer>
 
 </body>
+
 <script>
 function openGallery(tabName) {
-  var tabs = document.getElementsByClassName("gallery");
-  for (var i = 0; i < tabs.length; i++) {
-    tabs[i].style.display = "none";
-  }
-  document.getElementById(tabName).style.display = "grid";
+  var galleries = document.querySelectorAll(".gallery");
+  galleries.forEach(function(gallery) {
+    gallery.style.display = "none";
+  });
+
+  var selectedGallery = document.getElementById(tabName);
+  if (!selectedGallery) return;
+  selectedGallery.style.display = "grid";
+
+  document.querySelectorAll(".tabbtn").forEach(function(button) {
+    var isSelected = button.getAttribute("onclick").indexOf("'" + tabName + "'") !== -1;
+    button.setAttribute("aria-pressed", isSelected ? "true" : "false");
+  });
 }
-openGallery("kitchen");
+
+document.addEventListener("DOMContentLoaded", function() {
+  openGallery("kitchen");
+});
 </script>
 
+</body>
 </html>
 
 
